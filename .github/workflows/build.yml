@@ -17,7 +17,7 @@ jobs:
       OT_TI_REF: thread-v1.4-ti-2.1
       # bootstrap installs this exact toolchain:
       GCC_ARMCOMPILER: /opt/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-eabi
-      RCP_BAUD: "460800"
+      RCP_BAUD: "115200"
 
     steps:
       - name: Free up disk space
