@@ -43,11 +43,15 @@ jobs:
       - name: Customize for the CH340 dongle
         run: |
           cd ot-ti
-          # 1) ot-rcp UART: drop 921600 -> 460800 (CH340-safe; no HW flow control
+          # 1) ot-rcp UART: drop 921600 -> 115200 (CH340-safe; no HW flow control
           #    is already the default in this driver).
           sed -i -E "s/(params\.baudRate[[:space:]]*=[[:space:]]*)921600;/\1${RCP_BAUD};/" src/uart.c
           echo "----- src/uart.c baud lines -----"
           grep -nE 'baudRate' src/uart.c
+          grep -Eq "params\.baudRate[[:space:]]*=[[:space:]]*${RCP_BAUD};" src/uart.c || {
+          echo "ERROR: UART baudrate patch failed"
+          exit 1
+          }
 
           # 2) CRITICAL: TI's default CCFG DISABLES the ROM serial-bootloader
           #    backdoor. Without this the dongle can only be re-flashed over JTAG.
